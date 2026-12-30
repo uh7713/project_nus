@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的舞台</title>
+<link rel="stylesheet" href="/static/look.css">
+<style>
+  /* 顏色、字型和圓角來自 look.css。要換，就改 stage/look/look.json：這裡、左右兩欄和其他網頁會一起變。 */
+  *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--page-line) transparent}
+  body{margin:0;font:15px/1.6 var(--font);
+       color:var(--ink);background:var(--page-bg)}
+  :where(h1,h2,h3){font-family:var(--font-head,inherit)}
+  main{max-width:640px;margin:0 auto;padding:48px 24px 40px}
+
+  /* 開頭 */
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--accent);
+       background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+  .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--page-mark)}
+  h1{font-size:30px;line-height:1.25;margin:14px 0 8px;letter-spacing:-.01em}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--page-ink2);margin:0 0 28px}
+
+  /* 三個步驟 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+  .step{background:var(--page-panel);border:1px solid var(--page-line);border-radius:calc(12px * var(--corners));padding:14px}
+  .step b{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:calc(7px * var(--corners));
+          background:var(--accent-soft);color:var(--accent);font-size:13px;margin-bottom:8px}
+  .step div{font-size:13px;color:var(--page-ink2)}
+  .step strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* notes 卡片 */
+  .panel{background:var(--page-panel);border:1px solid var(--page-line);border-radius:calc(16px * var(--corners));padding:20px;
+         box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px color-mix(in srgb,var(--accent-fill) 6%,transparent)}
+  .head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .head h2{font-size:17px;margin:0}
+  .count{font-size:12.5px;color:var(--page-ink3)}
+  form{display:flex;gap:8px;margin-bottom:14px}
+  input[type=text]{flex:1;min-width:0;font:inherit;padding:10px 14px;color:var(--ink);background:var(--page-bg);
+                   border:1px solid var(--page-line);border-radius:calc(10px * var(--corners));outline:none}
+  input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  form button{font:inherit;font-weight:600;padding:0 18px;border:0;border-radius:calc(10px * var(--corners));
+              background:var(--accent-fill);color:var(--on-accent);cursor:pointer}
+  form button:hover{background:var(--accent-fill-hover)}
+
+  ul{list-style:none;padding:0;margin:0}
+  li{display:flex;align-items:center;gap:12px;padding:11px 4px;border-top:1px solid var(--page-line)}
+  li:first-child{border-top:0}
+  .check{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--page-line);background:none;
+         cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:var(--page-on-mark);font-size:12px}
+  .check:hover{border-color:var(--page-mark)}
+  li.done .check{background:var(--page-mark);border-color:var(--page-mark)}
+  .text{flex:1;min-width:0;overflow-wrap:anywhere}
+  li.done .text{color:var(--page-ink3);text-decoration:line-through}
+  .time{font-size:12px;color:var(--page-ink3);white-space:nowrap}
+  .del{border:0;background:none;color:var(--page-ink3);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:calc(6px * var(--corners));opacity:0}
+  li:hover .del{opacity:1}
+  .del:hover{color:var(--page-bad);background:var(--page-bg)}
+  .empty{justify-content:center;color:var(--page-ink3);text-align:center;padding:20px 0;font-size:14px}
+  .error{color:var(--page-bad);font-size:13px;margin-top:10px}
+  .src{font-size:12px;color:var(--page-ink3);margin-top:16px;text-align:center}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--accent-soft);color:var(--accent);
+       padding:1px 5px;border-radius:calc(5px * var(--corners))}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">VCStage 舞台</span>
+  <h1>這裡是你的<span>舞台</span></h1>
+  <p class="lead">之後你會請 Coding Agent 把這一頁改成你自己的專案。下面的 notes 清單是範例：資料存在內建資料庫裡。</p>
+
+  <div class="steps">
+    <div class="step"><b>1</b><div><strong>跟 Agent 對話</strong>在右邊和你的 Remote Agent 聊天。</div></div>
+    <div class="step"><b>2</b><div><strong>改這一頁</strong>請 Coding Agent 改 <code>stage/</code> 裡的檔案。</div></div>
+    <div class="step"><b>3</b><div><strong>資料會保留</strong>資料存在 <code>app.db</code>，跟著 git 走。</div></div>
+  </div>
+
+  <section class="panel">
+    <div class="head">
+      <h2>notes</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <form id="add">
+      <input type="text" id="text" placeholder="寫一筆 note，按 Enter 新增" autocomplete="off">
+      <button type="submit">新增</button>
+    </form>
+    <ul id="notes"></ul>
+    <div id="error" class="error"></div>
+  </section>
+  <div class="src">資料來源：<code>stage/db/app.db</code> 的 <code>notes</code> 資料表</div>
+</main>
+
+<script src="db.js"></script>
+<script>
+  // 用 db.sql 讀寫 app.db 的 notes 資料表。資料表的欄位寫在 db/migrations/001_notes.sql。
+  const list = document.getElementById("notes");
+  const input = document.getElementById("text");
+  const count = document.getElementById("count");
+  const error = document.getElementById("error");
+
+  // 執行一句 SQL。失敗時把中文說明顯示在清單下面。
+  async function run(sql, params) {
+    try {
+      const result = await db.sql(sql, params);
+      error.textContent = "";
+      return result;
+    } catch (e) {
+      error.textContent = e.message;
+    }
+  }
+
+  // "2026-12-07 15:57:53" → "12/7 15:57"
+  function shortTime(createdAt) {
+    const [date, time] = createdAt.split(" ");
+    const [, month, day] = date.split("-");
+    return `${Number(month)}/${Number(day)} ${time.slice(0, 5)}`;
+  }
+
+  function noteItem(note) {
+    const li = document.createElement("li");
+    if (note.done) li.className = "done";
+
+    const check = document.createElement("button");
+    check.className = "check";
+    check.title = note.done ? "標成未完成" : "標成完成";
+    check.textContent = note.done ? "✓" : "";
+    check.onclick = () => run("UPDATE notes SET done = ? WHERE id = ?", [note.done ? 0 : 1, note.id]);
+
+    const text = document.createElement("span");
+    text.className = "text";
+    text.textContent = note.text;
+
+    const time = document.createElement("span");
+    time.className = "time";
+    time.textContent = shortTime(note.created_at);
+
+    const del = document.createElement("button");
+    del.className = "del";
+    del.title = "刪除";
+    del.textContent = "×";
+    del.onclick = () => run("DELETE FROM notes WHERE id = ?", [note.id]);
+
+    li.append(check, text, time, del);
+    return li;
+  }
+
+  async function showNotes() {
+    const notes = await run("SELECT id, text, done, created_at FROM notes ORDER BY id");
+    if (!notes) return;
+    const done = notes.filter(note => note.done).length;
+    count.textContent = `共 ${notes.length} 筆，完成 ${done} 筆`;
+    if (notes.length) list.replaceChildren(...notes.map(noteItem));
+    else list.innerHTML = `<li class="empty">還沒有資料。寫一筆試試看。</li>`;
+  }
+
+  document.getElementById("add").addEventListener("submit", async event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    if (await run("INSERT INTO notes (text) VALUES (?)", [text])) input.value = "";
+    // 清單由下面的 db.watch 重畫
+  });
+
+  showNotes();
+  db.watch(showNotes);   // 資料一改（這一頁、uv run db、Remote Agent 或 Coding Agent），就重畫清單。輸入框不受影響。
+</script>
+</body>
+</html>

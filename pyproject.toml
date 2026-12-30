@@ -1,0 +1,34 @@
+[project]
+name = "vcstage"
+version = "0.1.0"
+description = "學生專案範本：左邊選單、中間舞台、右邊和 Agent Builder（神通）agent 對話"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "mcp==2.3.0",
+    "websockets>=15",
+    # 只在有安裝檔的電腦上裝。其他的（例如 Windows ARM）沒有它也能用，見 shell/taiwan.py
+    "opencc>=1.4.2; python_version < '3.15' and (sys_platform == 'darwin' or platform_machine == 'AMD64' or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')))",
+    "pypdf==7.4.2",
+]
+
+[project.scripts]
+app = "shell.server:main"
+db = "shell.db_cli:entry"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shell"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
